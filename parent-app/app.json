@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "AuraMind Parent",
+    "slug": "auramind-parent",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#E91E8C"
+    }
+  }
+}

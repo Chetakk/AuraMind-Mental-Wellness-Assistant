@@ -1,0 +1,103 @@
+AuraMind — Agentic AI-Driven Mental Wellness Ecosystem
+
+AuraMind is a proactive, privacy-conscious mental health monitoring system designed for the student-parent ecosystem. Unlike traditional apps that rely on tedious daily surveys, AuraMind utilizes passive behavioral sensing and Agentic AI reasoning to detect shifts in mental well-being before they escalate into crises.
+🎯 The Problem
+
+Mental health issues among students often go unnoticed until they become severe. Students rarely fill out long wellness forms, and parents often lack "objective" insights into their child's behavioral changes, such as sudden social isolation, disrupted sleep, or physical inactivity.
+💡 The Innovation: The Agentic Layer
+
+The "Agentic" nature of this project is its core differentiator. Most wellness apps are Reactive (they show you a graph of your past mood). AuraMind is Proactive.
+
+The AI doesn't just display data; it reasons like a human counselor. If the system detects a "Risk Pattern" (e.g., high night-time screen usage + low physical activity), the Agent decides the best course of action:
+
+    Low Risk: Stay silent to avoid "notification fatigue."
+
+    Moderate Risk: Send a subtle, empathetic "Micro-Nudge" to the student (e.g., "You've been inside all day, how about a 5-minute walk?").
+
+    High Risk: Escalate to the Parent App with actionable advice, bridging the communication gap between child and guardian.
+
+
+
+
+This is the "Developer's Blueprint" for your Agentic AI Wellness System. I’ve structured this to be 100% Free and optimized for your RTX 4060 laptop.
+🛠️ The 100% Free Tech Stack
+Component	Technology	Role
+Mobile Apps	React Native (Expo)	Fast development; use Expo Go for free testing on physical devices.
+Backend	FastAPI (Python)	High-speed API to handle sensor data and run ML logic.
+Database/Auth	Supabase	Free PostgreSQL hosting + User Authentication for Student/Parent.
+Agentic Brain	LangGraph + Gemini API	Reasoning layer using Google's free tier Gemini 2.5 Flash API.
+ML Models	XGBoost / Scikit-learn	Predictive engine trained locally on your RTX 4060.
+Real-time Sync	Supabase Realtime	Instantly update Parent dashboard when an alert is triggered.
+Deployment	Localhost + Ngrok	For your Viva/Demo, run the backend on your laptop and use Ngrok (Free) to connect it to the internet.
+🗺️ 5-Phase Development Roadmap
+Phase 1: Foundation & Data Simulation
+
+Since you don't have months of real student data, you must simulate it to build the "Brain."
+
+    Setup Supabase: Create tables for Users, SensorLogs, MoodLogs, and Interventions.
+
+    Data Simulation: Write a Python script to generate a synthetic dataset of 1,000+ entries (e.g., matching "Healthy" vs. "High Risk" patterns like low steps + high night screen time).
+
+    Train the Risk Model: Use your RTX 4060 to train a simple XGBoost classifier on this data to predict a Risk_Score (0-1).
+
+Phase 2: The Agentic Backend
+
+Build the "Brain" that decides when to act.
+
+    FastAPI Setup: Build endpoints to receive data from the app.
+
+    Agent Logic (LangGraph): Create a reasoning loop:
+
+        Receive Data: Get current sensor scores.
+
+        Predict: Run the XGBoost model to get the risk level.
+
+        Reason: If Risk > 0.7, call Gemini API to decide: "Should I nudge the student with a breathing exercise or alert the parent?"
+
+        Execute: Trigger a notification or log a suggestion.
+
+Phase 3: Student App (React Native/Expo)
+
+Focus on background data collection and the "Nudge" UI.
+
+    Passive Tracking: Implement expo-sensors (Pedometer) and expo-location (Geofencing/Diversity).
+
+    Micro-Journaling: Create a simple 1-tap emoji mood picker.
+
+    Nudge System: Setup Expo Push Notifications to receive the AI's suggestions.
+
+Phase 4: Parent App & Dashboard
+
+Focus on visualizing the data for the parent.
+
+    Trend Analysis: Build charts using victory-native to show the student's wellness score over 7 days.
+
+    Alert System: A "Red Alert" screen that triggers when the Agent detects high-risk behavior.
+
+    Actionable Advice: A list of "AI-Generated Parenting Tips" (e.g., "Chetak has been isolated for 3 days; try planning a movie night today").
+
+Phase 5: Testing & Privacy Layer
+
+    Privacy: Implement data masking (the parent sees trends/scores, not every single GPS coordinate).
+
+    Optimization: Ensure the background tracking doesn't kill the student's phone battery.
+
+    VIVA Prep: Prepare your explanation of the Agentic Reasoning Loop (this is your project's "X-Factor").
+
+# Next Phase Pending: Real Passive Data Collection
+
+- Implement real background data collection for:
+  - Location diversity (expo-location/geofencing, with permission prompts)
+  - Night-time screen usage (custom native module or Android/iOS APIs)
+  - Sleep tracking (integrate with Google Fit/Apple Health or use device sensors)
+- Request and handle all necessary permissions in the app (location, activity, notifications, etc.)
+- Replace hardcoded demo values with real sensor data in the student app
+- Add user-facing privacy explanations and settings for data collection
+- Optimize for battery and privacy (collect only what’s needed, at the right intervals)
+- Test on both Android and iOS devices
+- Update documentation and onboarding to reflect new permissions and features
+
+# (Move to Phase 6 if needed)
+- Integrate additional sensors (Bluetooth, WiFi, app usage, etc.)
+- Add advanced privacy controls (granular opt-in/out, data export/delete)
+- Expand agentic reasoning to use richer context from new data sources

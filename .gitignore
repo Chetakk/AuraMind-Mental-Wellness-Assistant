@@ -1,0 +1,80 @@
+# ─────────────────────────────────────────────────────────────
+# AuraMind — .gitignore
+# ─────────────────────────────────────────────────────────────
+
+# === Secrets / env ===
+.env
+.env.*
+!.env.example
+*.local
+backend/.env
+
+# === Python / backend ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+backend/venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# === ML artifacts (retrain locally) ===
+backend/ml/model.pkl
+*.pkl
+*.joblib
+
+# === Node / Expo (student-app & parent-app) ===
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+*.tsbuildinfo
+
+# Metro / RN
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# === Native build outputs ===
+android/.gradle/
+android/app/build/
+android/build/
+android/.cxx/
+ios/build/
+ios/Pods/
+*.keystore
+!debug.keystore
+
+# === Logs ===
+*.log
+logs/
+
+# === IDE / editor ===
+.idea/
+*.iml
+*.swp
+*.swo
+
+# Keep shared VS Code settings if you add them, ignore user-local ones
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# === OS cruft ===
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# === Claude / local tooling ===
+.claude/settings.local.json
